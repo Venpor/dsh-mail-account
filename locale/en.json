@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mail auth code",
+    "description": "Manage mail accounts from Settings: check incoming/outgoing bindings, replace a 163 authorization code, and test connectivity in place, without opening a terminal or the management page.",
+    "detail": "docs/DETAIL.md"
+  }
+}
