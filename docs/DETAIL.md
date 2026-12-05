@@ -15,6 +15,10 @@ DSH 设置里的一节，管 `mcp-email-server` 的账号：列出账号和收�
 
 不进 argv、不回传、不进会话记录、不写日志。插件不保存凭据。
 
+## 请求信任
+
+每条路由先过宿主自己的门禁（`connection.requestRejection`，新宿主为 `connection.admit`），沿用 DSH 的 Origin 检查与浏览器登录；宿主没有该服务时退回只认回环。写操作额外要求 `x-mail-account` 请求头、JSON 类型、同源 Origin。
+
 ## 配置
 
 `config.exe` → `DSH_MAIL_MCP_EXE` → 平台默认值。第一项可以在面板里点「换个路径」直接写，装到别处的不用去改 YAML。

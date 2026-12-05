@@ -35,6 +35,12 @@ The panel can set the first one for you: **Change path**, type the full path of 
 
 It never appears in argv, never comes back in a response, never reaches the conversation log, and is not logged by this plugin.
 
+## Request trust
+
+Every route asks the host's own gate first — `connection.requestRejection`, or `connection.admit` on hosts that have it — so the plugin inherits DSH's Origin fence and browser login instead of deciding for itself. A host that publishes no such service falls back to loopback-only.
+
+Writes add one more check: a custom `x-mail-account` header (a foreign page cannot send it without a CORS preflight this server never approves), `application/json`, and a same-origin `Origin` when the browser sends one.
+
 ## Limits
 
 - Credentials only. Hosts, ports, TLS, `save_to_sent` and recipient allowlists stay in the `mcp-email-server` management UI.
@@ -75,6 +81,12 @@ dsh plugin --profile <你的 profile> add github:Venpor/dsh-mail-account
 3. 落到它自己的账号库，例如 `%USERPROFILE%\.config\mcp-email-server\managed.sqlite3`。
 
 不进命令行参数、不回传浏览器、不进会话记录，插件也不留任何凭据。
+
+## 请求信任
+
+每条路由先问宿主自己的门禁——`connection.requestRejection`，新宿主上是 `connection.admit`——于是沿用 DSH 的 Origin 检查与浏览器登录，而不是自己另判一套。宿主没有这个服务时退回「只认回环」。
+
+写操作再加一层：自定义头 `x-mail-account`（外部页面发不出这个头，除非过 CORS 预检，而本服务从不放行）、`application/json`、以及浏览器带了 `Origin` 时必须同源。
 
 ## 限制
 

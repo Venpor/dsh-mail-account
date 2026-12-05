@@ -194,17 +194,73 @@ function cleanRole(value) {
   return value === 'incoming' || value === 'outgoing' ? value : undefined
 }
 
+function absoluteUrl(request) {
+  const host = request.headers.host ?? 'localhost'
+  const scheme = request.socket?.encrypted === true ? 'https' : 'http'
+  try { return new URL(request.url ?? '/', `${scheme}://${host}`).href } catch { return `${scheme}://localhost/` }
+}
+
+/**
+ * Ask the host's own request gate (Origin fence + browser login) about this
+ * request. Returns a rejection status, or undefined when the route may serve
+ * it — or when this host publishes no gate at all.
+ */
+function admissionStatus(ctx, gateCtx, request) {
+  const connection = (gateCtx ?? ctx).get?.('connection')
+  if (connection === undefined || connection === null) return undefined
+  try {
+    const reject = connection.requestRejection
+    if (typeof reject === 'function') {
+      const status = reject.call(connection, request)
+      return typeof status === 'number' ? status : undefined
+    }
+    const admit = connection.admit
+    if (typeof admit === 'function') {
+      const answer = admit.call(connection, {
+        method: request.method ?? 'GET',
+        headers: request.headers,
+        socket: request.socket,
+        url: absoluteUrl(request),
+      })
+      if (typeof answer?.rejection === 'number') return answer.rejection
+      return answer === undefined ? 403 : undefined
+    }
+  } catch {
+    return 403
+  }
+  return undefined
+}
+
 export function apply(ctx, config = {}) {
   const exe = resolveExe(config?.exe)
   const ui = createUiRunner(exe)
   ctx.effect(() => () => ui.stop(), 'dsh-mail-account: management ui')
+
+  // The host's own request gate (Origin fence + browser login), when the host
+  // publishes one. Declaring `connection.authentication` is what makes
+  // `admit()` legal to call from here.
+  let gateCtx
+  const gateScope = ctx.inject(['connection', 'connection.authentication'], (loginCtx) => {
+    gateCtx = loginCtx
+    return () => { if (gateCtx === loginCtx) gateCtx = undefined }
+  })
+  ctx.effect(() => () => {
+    gateCtx = undefined
+    void Promise.resolve(gateScope?.dispose?.()).catch(() => {})
+  }, 'dsh-mail-account: admission scope')
 
   const register = (path, handler) => ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: `${PREFIX}${path}`,
     handler: async (request, response) => {
       try {
-        if (!fromLoopback(request)) return sendJson(response, 403, { ok: false, error: 'loopback requests only' })
+        const refused = admissionStatus(ctx, gateCtx, request)
+        if (refused !== undefined) {
+          return sendJson(response, refused, { ok: false, error: 'refused by the host request gate' })
+        }
+        if (gateCtx === undefined && !fromLoopback(request)) {
+          return sendJson(response, 403, { ok: false, error: 'loopback requests only' })
+        }
         if (request.method === 'POST') {
           const denied = guardWrite(request)
           if (denied !== undefined) return sendJson(response, 403, { ok: false, error: denied })
