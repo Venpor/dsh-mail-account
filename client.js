@@ -465,7 +465,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots'],
+      inject: ['slots', 'locale'],
       apply(ctx) {
         const locale = ctx.locale ?? (typeof ctx.get === 'function' ? ctx.get('locale') : undefined)
         const canLocalize = locale !== undefined && typeof locale.register === 'function' && typeof locale.bind === 'function'
