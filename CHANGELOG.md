@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-15
+
+### Added
+
+- `tests/smoke.mjs` and `npm test`: load both halves with stub objects and check the five routes and the Settings section registration.
+- `.gitignore` for `node_modules/` and packed tarballs.
+
+### Changed
+
+- README: Chinese is the main document (`README.md`), English moved to `README.en-US.md`; both gained the `English | 简体中文` switch line and a prerequisites line in Quick start.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed
