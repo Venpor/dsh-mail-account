@@ -14,7 +14,7 @@
 
 ## 前提
 
-- DSH 带本机 web 服务（Desktop 或 `dsh web`）。
+- DSH `0.3.0-rc.2` 及以上，且带本机 web 服务（Desktop 或 `dsh web`）。
 - 装好 `mcp-email-server`，并且已经用它的管理界面加过至少一个账号。
 
 `mcp-email-server` 只发 PyPI 包（另有 Linux 容器镜像），没有 exe/msi 安装包。`uvx mcp-email-server@latest ui` 可以免安装直接跑，`pipx install mcp-email-server` 装机，虚拟环境里 `pip install mcp-email-server` 也行。
@@ -29,7 +29,7 @@ dsh plugin --profile <你的 profile> add github:Venpor/dsh-mail-account
 
 ## 快速上手
 
-前提：DSH 带本机 web 服务，已经装好 `mcp-email-server` 并加过至少一个账号（见「前提」）。
+前提：DSH `0.3.0-rc.2` 及以上并带本机 web 服务，已经装好 `mcp-email-server` 并加过至少一个账号（见「前提」）。
 
 1. 打开 **设置 → 邮箱授权码**，这一节会列出服务里已有的账号。
 2. 点账号旁边的**测试收件**。绑定正常就当场返回结果；失败会显示服务端给的原话。

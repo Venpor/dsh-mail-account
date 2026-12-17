@@ -2,6 +2,12 @@
 
 本项目的所有重要变更记录在此。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.3] - 2026-12-17
+
+### 变更
+
+- 声明 DSH 最低兼容版本 `0.3.0-rc.2`：`package.json` 增加 `engines.dsh`，中英文 README 的「前提」同步写明；无行为改动。
+
 ## [0.1.2] - 2026-12-15
 
 ### 新增

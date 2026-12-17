@@ -1,6 +1,6 @@
 {
   "name": "dsh-mail-account",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Manage mcp-email-server accounts from DSH Settings: see incoming/outgoing bindings, replace a mailbox authorization code, and test IMAP/SMTP connectivity in place.",
   "type": "module",
   "exports": {
@@ -34,6 +34,9 @@
     "mcp-email-server"
   ],
   "license": "MIT",
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
   "scripts": {
     "test": "node tests/smoke.mjs",
     "check": "node --check index.js && node --check client.js"

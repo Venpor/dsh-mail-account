@@ -14,7 +14,7 @@ One section in DeepSeek Harness Settings for the accounts of [mcp-email-server](
 
 ## Requirements
 
-- A DSH build that publishes the host's local web server (Desktop, or `dsh web`).
+- DSH `0.3.0-rc.2` or newer, with the host's local web server published (Desktop, or `dsh web`).
 - `mcp-email-server` installed, with at least one account added through its own management page.
 
 `mcp-email-server` ships as PyPI packages plus a Linux container image; there is no exe or msi installer. `uvx mcp-email-server@latest ui` runs it without a permanent install, `pipx install mcp-email-server` installs it, and `pip install mcp-email-server` works inside a virtual environment.
@@ -29,7 +29,7 @@ Restart DSH, then open **Settings → Mail auth code**.
 
 ## Quick start
 
-Prerequisites: DSH with the local web server, and `mcp-email-server` installed with at least one account added (see Requirements).
+Prerequisites: DSH `0.3.0-rc.2` or newer with the local web server, and `mcp-email-server` installed with at least one account added (see Requirements).
 
 1. Open **Settings → Mail auth code**. The section lists the accounts the server already holds.
 2. Click **Test incoming** next to an account. A working binding answers in place; a failing one shows the server's own error.
